@@ -101,91 +101,90 @@ class LoginScreen extends StatelessWidget {
                   ],
                 ),
                 child: FormBuilder(
-                  key: GlobalKey<FormBuilderState>(),
-                  child: Builder(
-                    builder: (context) {
-                      final formKey = FormBuilder.of(context)!;
-
-                      return Column(
-                        children: [
-                          // Email Field
-                          CustomFormField(
-                            name: 'email',
-                            labelText: 'Email Address',
-                            hintText: 'your.email@example.com',
-                            prefix: Icon(
-                              Icons.email_outlined,
-                              color: colorScheme.primary,
-                            ),
-                            keyboardType: TextInputType.emailAddress,
-                            validators: [
-                              FormBuilderValidators.required(
-                                errorText: 'Email is required',
-                              ),
-                              FormBuilderValidators.email(
-                                errorText: 'Please enter a valid email',
-                              ),
-                            ],
+                  key: auth.loginFormKey,
+                  child: Column(
+                    children: [
+                      // Email Field
+                      CustomFormField(
+                        name: 'email',
+                        labelText: 'Email Address',
+                        hintText: 'your.email@example.com',
+                        prefix: Icon(
+                          Icons.email_outlined,
+                          color: colorScheme.primary,
+                        ),
+                        keyboardType: TextInputType.emailAddress,
+                        validators: [
+                          FormBuilderValidators.required(
+                            errorText: 'Email is required',
                           ),
-
-                          // Password Field
-                          CustomFormField(
-                            name: 'password',
-                            labelText: 'Password',
-                            hintText: 'Enter your password',
-                            obscureText: auth.obscurePassword,
-                            prefix: Icon(
-                              Icons.lock_outline,
-                              color: colorScheme.primary,
-                            ),
-                            onObscureToggle: auth.togglePasswordVisibility,
-                            validators: [
-                              FormBuilderValidators.required(
-                                errorText: 'Password is required',
-                              ),
-                              FormBuilderValidators.minLength(
-                                6,
-                                errorText:
-                                    'Password must be at least 6 characters',
-                              ),
-                            ],
-                          ),
-
-                          // Forgot Password
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: TextButton(
-                              onPressed: () {},
-                              child: Text(
-                                'Forgot Password?',
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: colorScheme.primary,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ),
-
-                          10.verticalSpace,
-
-                          // Login Button
-                          GradientButton(
-                            text: 'Log In',
-                            isLoading: auth.status == AuthStatus.loading,
-                            onPressed: auth.status == AuthStatus.loading
-                                ? null
-                                : () {
-                                    if (!formKey.saveAndValidate()) return;
-                                    final values = formKey.value;
-                                    auth.login(
-                                      email: values['email'] as String,
-                                      password: values['password'] as String,
-                                    );
-                                  },
+                          FormBuilderValidators.email(
+                            errorText: 'Please enter a valid email',
                           ),
                         ],
-                      );
-                    },
+                      ),
+                  
+                      // Password Field
+                      CustomFormField(
+                        name: 'password',
+                        labelText: 'Password',
+                        hintText: 'Enter your password',
+                        obscureText: auth.obscurePassword,
+                        prefix: Icon(
+                          Icons.lock_outline,
+                          color: colorScheme.primary,
+                        ),
+                        onObscureToggle: auth.togglePasswordVisibility,
+                        validators: [
+                          FormBuilderValidators.required(
+                            errorText: 'Password is required',
+                          ),
+                          FormBuilderValidators.minLength(
+                            6,
+                            errorText:
+                                'Password must be at least 6 characters',
+                          ),
+                        ],
+                      ),
+                  
+                      // Forgot Password
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: () {},
+                          child: Text(
+                            'Forgot Password?',
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: colorScheme.primary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+                  
+                      10.verticalSpace,
+                  
+                      // Login Button
+                      GradientButton(
+                        text: 'Log In',
+                        isLoading: auth.status == AuthStatus.loading,
+                        onPressed: auth.status == AuthStatus.loading
+                            ? null
+                            : () {
+                                final formState =
+                                    auth.loginFormKey.currentState;
+                                if (formState == null) return;
+                  
+                                if (!formState.saveAndValidate()) return;
+                  
+                                final values = formState.value;
+                                auth.login(
+                                  email: values['email'] as String,
+                                  password: values['password'] as String,
+                                );
+                              },
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -201,12 +200,11 @@ class LoginScreen extends StatelessWidget {
                     style: theme.textTheme.labelMedium?.copyWith(
                       color: colorScheme.onSurface.withAlpha(
                         200,
-                      ), // Slightly lighter than onSurface
+                      ), 
                     ),
                   ),
                   GestureDetector(
                     onTap: () {
-                      // Navigator.pushNamed(context, '/register');
                     },
                     child: Text(
                       'Create Account',

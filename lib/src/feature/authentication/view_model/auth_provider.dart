@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 
 import '../view/login_screen.dart';
 
 enum AuthStatus { idle, loading, authenticated, error }
 
 class AuthProvider extends ChangeNotifier {
+   final GlobalKey<FormBuilderState> loginFormKey =
+      GlobalKey<FormBuilderState>();
   AuthStatus _status = AuthStatus.idle;
   String? _token;
   String? _role;
