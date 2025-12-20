@@ -50,7 +50,7 @@ class UserHomeScreen extends StatelessWidget {
               WelcomeHeader(userName: 'Alex'),
               30.verticalSpace,
 
-              // Mood Summary Card (optional - update counts based on dummy data if you want)
+              // Mood Summary Card
               MoodSummaryCard(),
 
               30.verticalSpace,
@@ -106,7 +106,6 @@ class UserHomeScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         backgroundColor: colorScheme.primary,
         onPressed: () {
-          // Navigate to AddJournalScreen
         },
         child: Icon(Icons.add, color: colorScheme.onPrimary, size: 28.sp),
       ),

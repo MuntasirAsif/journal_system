@@ -7,7 +7,7 @@ class JournalEntryCard extends StatelessWidget {
   final String content;
   final DateTime date;
   final String mood;
-  final String? userName; // for admin view
+  final String? userName; 
   final VoidCallback? onTap;
   final VoidCallback? onDelete;
 

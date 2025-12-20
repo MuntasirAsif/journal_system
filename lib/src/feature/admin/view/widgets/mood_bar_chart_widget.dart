@@ -1,4 +1,3 @@
-// Mood Bar Chart Widget
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,7 +7,6 @@ class MoodBarChart extends StatelessWidget {
 
   const MoodBarChart({super.key, required this.moodCounts});
 
-  // Consistent mood colors matching JournalEntryCard
   static const List<Color> _moodColors = [
     Colors.amber,       // happy
     Colors.grey,        // neutral
@@ -41,7 +39,7 @@ class MoodBarChart extends StatelessWidget {
       BarChartData(
         alignment: BarChartAlignment.spaceAround,
         maxY: maxValue,
-        barTouchData: BarTouchData(enabled: true), // Optional: enable touch for tooltips
+        barTouchData: BarTouchData(enabled: true),
         titlesData: FlTitlesData(
           show: true,
           bottomTitles: AxisTitles(
@@ -84,7 +82,7 @@ class MoodBarChart extends StatelessWidget {
           drawVerticalLine: false,
           getDrawingHorizontalLine: (value) {
             return FlLine(
-              color: colorScheme.outline.withOpacity(0.1),
+              color: colorScheme.outline.withValues(alpha: 0.1),
               strokeWidth: 1,
             );
           },

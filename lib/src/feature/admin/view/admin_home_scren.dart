@@ -13,7 +13,6 @@ class AdminHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-      // Mock admin dashboard data
   final int totalUsers = 48;
   final int totalJournals = 312;
 
@@ -37,7 +36,7 @@ class AdminHomeScreen extends StatelessWidget {
         elevation: 0,
         title: Text(
           'Admin Dashboard',
-          style: theme.textTheme.titleLarge?.copyWith(
+          style: theme.textTheme.titleSmall?.copyWith(
             color: colorScheme.onBackground,
             fontWeight: FontWeight.bold,
           ),

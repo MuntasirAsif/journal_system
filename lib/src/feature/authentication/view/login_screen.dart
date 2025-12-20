@@ -180,7 +180,7 @@ class LoginScreen extends StatelessWidget {
                                 final values = formState.value;
                                 auth.login(
                                   email: values['email'] as String,
-                                  password: values['password'] as String,
+                                  password: values['password'] as String, context: context,
                                 );
                               },
                       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:journal_system/core/utils/toast_service.dart';
 
 import '../view/login_screen.dart';
 
@@ -18,7 +19,7 @@ class AuthProvider extends ChangeNotifier {
   String? get role => _role;
   String? get errorMessage => _errorMessage;
 
-  Future<void> login({required String email, required String password}) async {
+  Future<void> login({required String email, required String password, required BuildContext context}) async {
     _status = AuthStatus.loading;
     _errorMessage = null;
     notifyListeners();
@@ -33,6 +34,7 @@ class AuthProvider extends ChangeNotifier {
         _token = 'mock_user_token';
         _role = 'user';
       } else {
+        ToastMessage.error(context, message: "Invalid email or password");
         throw Exception('Invalid email or password');
       }
 
