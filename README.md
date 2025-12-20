@@ -20,9 +20,11 @@ Role: User
 ```
 
 ### 👤 User Account
+```text
 Email: admin@test.com
 Password: 123456
 Role: Admin
+```
 
 ---
 ## ✨ Features Overview
